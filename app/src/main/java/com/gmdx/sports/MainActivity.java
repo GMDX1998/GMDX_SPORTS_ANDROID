@@ -2,6 +2,8 @@ package com.gmdx.sports;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
@@ -15,6 +17,8 @@ import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
     private WebView webView;
+    private FrameLayout layout;
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,10 +31,24 @@ public class MainActivity extends Activity {
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         );
 
-        FrameLayout layout = new FrameLayout(this);
-        webView = new WebView(this);
+        layout = new FrameLayout(this);
+        setContentView(layout);
 
+        getLayoutInflater().inflate(R.layout.activity_splash, layout, true);
+
+        handler.postDelayed(() -> {
+            if (!isFinishing()) {
+                openWebsite();
+            }
+        }, 2000);
+    }
+
+    private void openWebsite() {
+        layout.removeAllViews();
+
+        webView = new WebView(this);
         WebSettings settings = webView.getSettings();
+
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
@@ -56,8 +74,6 @@ public class MainActivity extends Activity {
 
         webView.setWebChromeClient(new WebChromeClient());
         layout.addView(webView);
-        setContentView(layout);
-
         webView.loadUrl("https://gmdx-sports.web.app");
     }
 
@@ -71,9 +87,6 @@ public class MainActivity extends Activity {
             Intent intent;
             if (url.startsWith("intent://")) {
                 intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
-                startActivity(intent);
-            } else if (url.startsWith("https://") || url.startsWith("http://")) {
-                intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                 startActivity(intent);
             } else {
                 intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
@@ -105,6 +118,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
         if (webView != null) {
             webView.destroy();
             webView = null;
