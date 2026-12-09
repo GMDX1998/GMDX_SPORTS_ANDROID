@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="#020A1C">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,28 +10,17 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="GMDX"
-            android:textColor="#FFFFFF"
-            android:textSize="48sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.08" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SPORTS"
-            android:textColor="#E50914"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.25" />
+        <ImageView
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:src="@drawable/gmdx_sports_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="GMDX SPORTS Logo" />
 
         <ProgressBar
             android:layout_width="42dp"
             android:layout_height="42dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="20dp"
             android:indeterminateTint="#E50914" />
 
         <TextView
@@ -39,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:text="GET READY FOR LIVE SPORTS"
-            android:textColor="#BDBDBD"
+            android:textColor="#FFFFFF"
             android:textSize="11sp"
             android:letterSpacing="0.12" />
 
