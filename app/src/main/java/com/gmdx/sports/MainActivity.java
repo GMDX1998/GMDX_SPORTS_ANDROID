@@ -3,6 +3,7 @@ package com.gmdx.sports;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
@@ -42,10 +43,10 @@ public class MainActivity extends Activity {
     }
 
     private void applyDeviceOrientation() {
-        // Large-screen devices (normally Android TV) stay landscape.
-        // Phones/tablets use portrait for the app's normal browsing UI.
-        int smallestWidth = getResources().getConfiguration().smallestScreenWidthDp;
-        setRequestedOrientation(smallestWidth >= 600
+        boolean isAndroidTV = getPackageManager().hasSystemFeature(
+                PackageManager.FEATURE_LEANBACK);
+
+        setRequestedOrientation(isAndroidTV
                 ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
