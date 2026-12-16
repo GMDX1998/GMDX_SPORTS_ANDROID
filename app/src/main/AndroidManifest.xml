@@ -22,7 +22,6 @@
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
-            android:screenOrientation="sensorLandscape"
             android:exported="true">
 
             <intent-filter>
